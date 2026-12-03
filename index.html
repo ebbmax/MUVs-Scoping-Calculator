@@ -1479,10 +1479,15 @@
                     const totalWebMUVs = getTotalWebMUVs(ds);
                     const webGrowth = showGrowth ? (parseFloat(document.getElementById(`webGrowthRate-${ds}`)?.value) || 0) : 0;
                     const webContractTotal = contractTotal(totalWebMUVs, webGrowth);
+                    const avgMonthlyWebMUVs = Math.round(webContractTotal / (12 * contractLength));
                     summaryHTML += `
                         <div class="slds-summary-tile">
                             <div class="slds-summary-tile__label">Web Domains${dsLabel}</div>
                             <div class="slds-summary-tile__value">${domains}</div>
+                        </div>
+                        <div class="slds-summary-tile">
+                            <div class="slds-summary-tile__label">Avg Monthly Unique Visitors${dsLabel}</div>
+                            <div class="slds-summary-tile__value">${avgMonthlyWebMUVs.toLocaleString()}</div>
                         </div>
                         <div class="slds-summary-tile">
                             <div class="slds-summary-tile__label">Total Web Visitors${dsLabel}</div>
@@ -1504,10 +1509,15 @@
                     const totalMAU = getTotalMobileMAUs(ds);
                     const mobileGrowth = showGrowth ? (parseFloat(document.getElementById(`mobileGrowthRate-${ds}`)?.value) || 0) : 0;
                     const mobileContractTotal = contractTotal(totalMAU, mobileGrowth);
+                    const avgMonthlyMAU = Math.round(mobileContractTotal / (12 * contractLength));
                     summaryHTML += `
                         <div class="slds-summary-tile">
                             <div class="slds-summary-tile__label">Mobile Apps${dsLabel}</div>
                             <div class="slds-summary-tile__value">${numApps}</div>
+                        </div>
+                        <div class="slds-summary-tile">
+                            <div class="slds-summary-tile__label">Avg Monthly Active Users${dsLabel}</div>
+                            <div class="slds-summary-tile__value">${avgMonthlyMAU.toLocaleString()}</div>
                         </div>
                         <div class="slds-summary-tile">
                             <div class="slds-summary-tile__label">Total Mobile Active Users${dsLabel}</div>
